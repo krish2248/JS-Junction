@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Roboto+Mono&display=swap');
+
+:root {
+  --bg: #2e271c;
+  --text: #f1e9dc;
+  --accent: #c8a97e;
+  --card-bg: #2a2621;
+  --btn-bg: #a9745b;
+  --texture: url('https://www.transparenttextures.com/patterns/black-linen.png');
+}
+
+/* Light theme variables */
+:root.light-mode {
+  --bg: #f3e5d3; /* Light coffee color */
+  --text: #333;
+  --accent: #a67c52;
+  --card-bg: #ffe9da;
+  --btn-bg: #d4a373;
+  --texture: none;
+}
+
+body {
+  margin: 0;
+  font-family: 'Roboto Mono', monospace;
+  background: var(--bg) var(--texture);
+  color: var(--text);
+  background-size: 150px;
+  transition: all 0.3s ease;
+}
+
+/* Slimmer header */
+header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.8rem 1.5rem; /* Reduced padding */
+  background: var(--card-bg);
+  border-bottom: 2px dashed var(--accent);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.logo {
+  width: 40px;
+  height: 40px;
+}
+
+header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem; /* Slightly smaller font size */
+  color: var(--accent);
+  margin: 0;
+}
+
+/* Centered header text */
+.header-center {
+  text-align: center;
+  font-size: 1rem; /* Reduced font size */
+  font-weight: bold;
+  margin-top: 5px; /* Reduced margin */
+  color: #555;
+}
+
+/* Main content layout */
+main {
+  padding: 2rem;
+  max-width: 900px;
+  margin: auto;
+  display: grid;
+  gap: 2rem;
+}
+
+/* Project card layout with image */
+.project-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--card-bg);
+  padding: 1.5rem;
+  border-left: 6px solid var(--accent);
+  border-radius: 10px;
+  box-shadow: 2px 2px 12px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Fade-in animation for project cards */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.project-content {
+  flex: 1;
+}
+
+.project-image {
+  width: 120px;
+  height: auto;
+  border-radius: 8px;
+  margin-left: 1rem;
+  object-fit: cover;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Hover effect for project cards */
+.project-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+/* Coffee ring texture overlay */
+.project-card::before {
+  content: '';
+  background-image: url('https://i.imgur.com/UsFoZ8L.png');
+  background-size: 150px;
+  opacity: 0.15;
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 150px;
+  height: 150px;
+  pointer-events: none;
+}
+
+.project-card h2 {
+  margin-top: 0;
+  font-family: 'DM Serif Display', serif;
+  color: var(--accent);
+}
+
+.project-card p {
+  margin-bottom: 1rem;
+}
+
+.buttons a {
+  text-decoration: none;
+  background: var(--btn-bg);
+  color: white;
+  padding: 0.5rem 0.8rem;
+  margin-right: 0.8rem;
+  border-radius: 4px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.buttons a:hover {
+  background: #3e2c1c;
+}
+
+/* Theme toggle button */
+.theme-toggle {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: var(--btn-bg);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.theme-toggle:hover {
+  background: #8c6239;
+}
+
+/* Slimmer footer */
+footer {
+  text-align: center;
+  padding: 1rem; /* Reduced padding */
+  background: var(--card-bg);
+  margin-top: 2rem;
+  border-top: 2px dashed var(--accent);
+}
+
+footer .socials a {
+  margin: 0 8px; /* Slightly reduced spacing between links */
+  text-decoration: none;
+  color: var(--accent);
+  font-weight: bold;
+  font-size: 0.9rem; /* Reduced font size for links */
+}
+
+.scroll-to-top {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: var(--btn-bg);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: none;
+  box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.scroll-to-top.show {
+  display: block;
+}
+
+@media (max-width: 768px) {
+  .project-card {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .project-image {
+    margin: 1rem 0;
+    width: 100%;
+    max-width: 300px;
+  }
+}
